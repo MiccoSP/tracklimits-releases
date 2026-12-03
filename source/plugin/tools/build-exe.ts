@@ -9,7 +9,7 @@
 // it is never downloaded by this script.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync, chmodSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { inject } from "postject";
@@ -54,8 +54,13 @@ export async function buildExe(opts: BuildOptions = {}): Promise<BuiltFile[]> {
   log("2/3 Making the single-executable blob …");
   const seaConfig = join(DIST, "sea-config.json");
   const blob = join(DIST, "sea-prep.blob");
-  writeFileSync(seaConfig, JSON.stringify({ main: bundle, output: blob, disableExperimentalSEAWarning: true, useCodeCache: false, useSnapshot: false }, null, 2));
-  execFileSync(process.execPath, ["--experimental-sea-config", seaConfig], { stdio: "inherit" });
+  // Relative paths, run from dist/: the main script's path is stored inside the exe, and it must not carry
+  // the folder it was built in.
+  writeFileSync(
+    seaConfig,
+    JSON.stringify({ main: basename(bundle), output: basename(blob), disableExperimentalSEAWarning: true, useCodeCache: false, useSnapshot: false }, null, 2),
+  );
+  execFileSync(process.execPath, ["--experimental-sea-config", basename(seaConfig)], { stdio: "inherit", cwd: DIST });
   const blobData = readFileSync(blob);
 
   const built: BuiltFile[] = [];

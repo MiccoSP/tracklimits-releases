@@ -1,6 +1,6 @@
 {
   "name": "@tracklimits/ac-plugin",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "type": "module",
   "description": "Assetto Corsa dedicated server UDP plugin: captures completed laps and relays to other plugins.",
