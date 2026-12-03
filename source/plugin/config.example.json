@@ -1,0 +1,12 @@
+{
+  "listenPort": 12000,
+  "serverHost": "127.0.0.1",
+  "serverCommandPort": 11000,
+  "maxCars": 32,
+  "lapLogPath": "data/laps.jsonl",
+  "contentPath": "C:/Program Files (x86)/Steam/steamapps/common/assettocorsa/server/content",
+  "announceInChat": false,
+  "relays": [
+    { "name": "stracker", "forwardPort": 12001, "commandPort": 11001 }
+  ]
+}

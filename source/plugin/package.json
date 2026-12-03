@@ -1,0 +1,24 @@
+{
+  "name": "@tracklimits/ac-plugin",
+  "version": "0.9.1",
+  "private": true,
+  "type": "module",
+  "description": "Assetto Corsa dedicated server UDP plugin: captures completed laps and relays to other plugins.",
+  "scripts": {
+    "start": "node src/main.ts",
+    "setup": "node src/main.ts --setup",
+    "mock": "node tools/mock-server.ts",
+    "build:exe": "node tools/build-exe.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@tracklimits/log": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.12",
+    "postject": "^1.0.0-alpha.6",
+    "typescript": "^5.8.3"
+  }
+}

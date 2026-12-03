@@ -1,0 +1,17 @@
+{
+  "name": "tracklimits-plugin-source",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "log",
+    "plugin"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "npm test -w @tracklimits/log && npm test -w @tracklimits/ac-plugin",
+    "typecheck": "npm run typecheck -w @tracklimits/log && npm run typecheck -w @tracklimits/ac-plugin",
+    "build:exe": "npm run build:exe -w @tracklimits/ac-plugin -- --site-url https://tracklimits.live"
+  }
+}
